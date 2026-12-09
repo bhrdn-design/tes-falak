@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rumah Falak · Hisab Waktu Salat, Hilal & Kiblat</title>
+<meta name="description" content="Rumah Falak: hisab waktu salat (Irsyad al-Murid, Kemenag, Muhammadiyah, MWL), hisab hilal (Nurul Anwar), arah kiblat, Al-Qur'an, dan doa harian. Gratis, tanpa iklan.">
+<meta name="theme-color" content="#7c3aed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15102e" media="(prefers-color-scheme: dark)">
+<meta name="author" content="Rumah Falak">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rumah Falak · Hisab Salat, Hilal & Kiblat">
+<meta property="og:description" content="Waktu salat, hisab hilal, arah kiblat, Al-Qur'an, dan doa dalam satu aplikasi ringan.">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Rumah Falak · Hisab Salat, Hilal & Kiblat">
+<meta name="twitter:description" content="Waktu salat, hisab hilal, arah kiblat, Al-Qur'an, dan doa.">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+
+
+
+<link rel="stylesheet" href="assets/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<div class="app">
+  <!-- Sidebar (desktop > 760px) -->
+  <nav id="mainRail" class="rail" aria-label="Menu utama">
+    <div class="brand">
+      <span class="brand-ico" aria-hidden="true">🌙</span>
+      Rumah Falak
+    </div>
+    <button class="nav-btn" data-route="kalender"><span class="ico" aria-hidden="true">📅</span>Kalender</button>
+    <button class="nav-btn" data-route="dashboard"><span class="ico" aria-hidden="true">🏠</span>Dashboard</button>
+    <button class="nav-btn" data-route="salat"><span class="ico" aria-hidden="true">🕌</span>Waktu Salat</button>
+    <button class="nav-btn" data-route="hilal"><span class="ico" aria-hidden="true">🌒</span>Hisab Hilal</button>
+    <button class="nav-btn" data-route="kiblat"><span class="ico" aria-hidden="true">🧭</span>Arah Kiblat</button>
+    <button class="nav-btn" data-route="quran"><span class="ico" aria-hidden="true">📖</span>Al-Qur’an</button>
+    <button class="nav-btn" data-route="doa"><span class="ico" aria-hidden="true">🤲</span>Doa &amp; Dzikir</button>
+    <span class="sp"></span>
+    <button class="nav-btn" id="aboutBtn" type="button"><span class="ico" aria-hidden="true">ℹ️</span>Tentang &amp; metodologi</button>
+    <p class="foot">Data lokasi tetap di perangkat Anda.</p>
+  </nav>
+
+  <div class="shell">
+    <div class="ticker" role="region" aria-label="Info waktu hari ini">
+      <div class="ticker-track">
+        <div class="ticker-seg" data-ticker></div>
+        <div class="ticker-seg" aria-hidden="true" data-ticker></div>
+      </div>
+    </div>
+    <header class="topbar">
+      <div class="tl"><button id="railToggle" class="btn sm" aria-controls="mainRail">☰ Menu</button>
+        <span class="mbrand">Rumah Falak</span>
+        <strong class="ptitle" id="pageTitle">Dashboard</strong>
+        <span class="chip ghost hide-m" id="locChip">Surabaya</span>
+      </div>
+      <div class="tr">
+        <span class="clock" id="clock" aria-live="off">--:--:--</span>
+        <span class="chip sun chip-z" id="zoneChip">WIB</span>
+        <button class="btn theme-btn" id="themeBtn" type="button" aria-pressed="false">Mode malam</button>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="page" id="page-kalender" data-page="kalender" aria-labelledby="h-kalender" hidden></section>
+      <!-- DASHBOARD -->
+      <section class="page" id="page-dashboard" data-page="dashboard" aria-labelledby="h-dash" hidden></section>
+      <!-- WAKTU SALAT -->
+      <section class="page" id="page-salat" data-page="salat" aria-labelledby="h-salat" hidden></section>
+      <!-- HISAB HILAL -->
+      <section class="page" id="page-hilal" data-page="hilal" aria-labelledby="h-hilal" hidden></section>
+      <!-- ARAH KIBLAT -->
+      <section class="page" id="page-kiblat" data-page="kiblat" aria-labelledby="h-kiblat" hidden></section>
+      <!-- AL-QUR'AN -->
+      <section class="page" id="page-quran" data-page="quran" aria-labelledby="h-quran" hidden></section>
+      <!-- DOA -->
+      <section class="page" id="page-doa" data-page="doa" aria-labelledby="h-doa" hidden></section>
+    </main>
+  </div>
+</div>
+
+<!-- Bottom tab bar (mobile ≤ 760px) -->
+<nav class="tabbar" id="tabbar" aria-label="Menu cepat">
+  <button data-route="kalender"><span class="ico" aria-hidden="true">📅</span>Kalender</button>
+  <button data-route="dashboard"><span class="ico" aria-hidden="true">🏠</span>Beranda</button>
+  <button data-route="salat"><span class="ico" aria-hidden="true">🕌</span>Salat</button>
+  <button data-route="hilal"><span class="ico" aria-hidden="true">🌒</span>Hilal</button>
+  <button data-route="kiblat"><span class="ico" aria-hidden="true">🧭</span>Kiblat</button>
+  <button data-route="quran"><span class="ico" aria-hidden="true">📖</span>Qur’an</button>
+  <button data-route="doa"><span class="ico" aria-hidden="true">🤲</span>Doa</button>
+</nav>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<dialog id="about" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle">Tentang &amp; Metodologi</h2>
+  <p><b>Rumah Falak</b> menghitung waktu salat dengan rumus <i>Irsyad al-Murid</i> dan arah serta posisi hilal dengan <i>Haiah Nurul Anwar</i>. Sudut dan pilihan kitab dapat diubah di halaman Waktu Salat.</p>
+  <ul>
+    <li><b>Waktu salat &amp; hilal:</b> perhitungan dilakukan di perangkat Anda. Efemeris memakai <i>astronomy-engine</i>.</li>
+    <li><b>Al-Qur’an:</b> teks, terjemahan, dan audio dari <a href="https://equran.id" target="_blank" rel="noopener">EQuran.id</a> (sumber Kemenag RI). Cadangan: <a href="https://github.com/renomureza/quran-api-id" target="_blank" rel="noopener">quran-api-id</a>.</li>
+    <li><b>Ayat acak:</b> <a href="https://alquran.cloud" target="_blank" rel="noopener">Al Quran Cloud</a>.</li>
+    <li><b>Peta &amp; alamat:</b> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> / Nominatim, Esri World Imagery untuk satelit.</li>
+    <li><b>Elevasi:</b> <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. <b>Zona waktu:</b> timeapi.io dengan cadangan lokal Indonesia.</li>
+  </ul>
+  <p><b>Disclaimer.</b> Hasil hisab adalah perhitungan astronomis, bukan keputusan resmi. Penetapan awal bulan Hijriah dan jadwal resmi mengikuti <b>sidang isbat Kementerian Agama RI</b> atau otoritas setempat.</p>
+  <p><a href="https://eprints.walisongo.ac.id/id/eprint/12382/">Hisab Nurul Anwar · Alfiarista Putri Andreani</a> · <a href="https://digilib.uinsa.ac.id/id/eprint/54334/">Waktu salat Irsyadul Murid · Rizka Mafaza</a>. Posisi awal dan ijtimak diambil dari Astronomy Engine. Kriteria visibilitas lokal dapat dibandingkan pada menu Hisab Hilal.</p><p>Rekaman azan dari <a href="https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg">Beautiful adhan (CC0)</a>. Teks Utsmani bertanda wakaf dan terjemahan Indonesia dari <a href="https://github.com/risan/quran-json">quran-json, Risan Bagja Pradana (CC BY-SA 4.0)</a>.</p><p><b>Privasi.</b> Koordinat, favorit lokasi, dan preferensi disimpan hanya di penyimpanan browser Anda (localStorage dan IndexedDB). Kami tidak mengirim data lokasi ke server pribadi. Permintaan ke layanan pihak ketiga hanya mengirim koordinat yang diperlukan untuk alamat, elevasi, dan zona waktu.</p>
+  <form method="dialog" class="row" style="justify-content:flex-end"><button class="btn pri" value="close">Tutup</button></form>
+</dialog>
+
+<script src="assets/leaflet/leaflet.js" defer></script>
+<script defer src="js/vendor/astronomy.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "Rumah Falak · Hisab Salat, Hilal & Kiblat",
+  "short_name": "Rumah Falak",
+  "description": "Waktu salat, hisab hilal, arah kiblat, Al-Qur'an, dan doa harian.",
+  "lang": "id",
+  "start_url": "./#/kalender",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f1e9",
+  "theme_color": "#b7c9a9",
+  "categories": ["education", "lifestyle", "reference"],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
